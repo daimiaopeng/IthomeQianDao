@@ -60,4 +60,4 @@ Fork 本仓库后，在仓库 `Settings -> Secrets and variables -> Actions` 中
 - `PASSWORD`：对应密码
 - 或单独添加 `USERHASH` / `TOKEN`
 
-工作流定义位于 `.github/workflows/python-package-conda.yml`，默认每天北京时间凌晨 1 点（UTC 17:00）自动运行。
+工作流定义位于 `.github/workflows/python-package-conda.yml`，默认每天北京时间 `01:17`（UTC `17:17`）与 `12:37`（UTC `04:37`）错峰运行两次（避开整点队列拥堵，脚本幂等防漏签）。

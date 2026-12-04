@@ -15,9 +15,12 @@ import argparse
 import json
 import os
 import sys
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from ithomesign import ITHomeClient, ITHomeError, sanitize_sensitive_text
+
+CST_TZ = timezone(timedelta(hours=8))
 
 
 def _env_bool(name: str, default: bool = True) -> bool:
@@ -50,6 +53,9 @@ def run_workflow(
 ) -> dict[str, Any]:
     client = ITHomeClient()
     _add_github_mask(wechat_coin_key)
+
+    now_cst = datetime.now(CST_TZ).strftime("%Y-%m-%d %H:%M:%S")
+    print(f"执行时间 (UTC+8): {now_cst}")
 
     # 1. 登录鉴权（若同时配置了 USERHASH/TOKEN 与 USERNAME+PASSWORD，前者失效时自动回退密码登录）
     if userhash:

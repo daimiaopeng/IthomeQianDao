@@ -3,7 +3,9 @@ name: ITHome Auto Sign
 on:
   push:
   schedule:
-    - cron: '0 17 * * *'
+    # 避开整点高峰，每天两次错峰触发（脚本幂等，防止 GitHub Actions 队列延迟跨天漏签）
+    - cron: '17 17 * * *'   # 北京时间 01:17
+    - cron: '37 4 * * *'    # 北京时间 12:37（兜底）
   workflow_dispatch:
 
 env:
